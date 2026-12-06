@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "blink-lyra-plus",
+  "components": {
+    "application": "sources/app",
+    "board": "sources/board"
+  },
+  "hardware": {
+    "connections": "hardware/connections.csv"
+  }
+}
