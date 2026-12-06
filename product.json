@@ -1,11 +1,10 @@
 {
   "schema_version": 1,
   "id": "blink-lyra-plus",
-  "components": {
-    "application": "sources/app",
-    "board": "sources/board"
-  },
+  "components": {"application": "sources/app", "board": "sources/board"},
+  "board_profile": "buildroot-spinand",
   "hardware": {
-    "connections": "hardware/connections.csv"
+    "connections": "hardware/connections.csv",
+    "gpio_device": "/dev/gpiochip0"
   }
 }
