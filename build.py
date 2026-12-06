@@ -55,7 +55,8 @@ constexpr char gpiochip[] = {json.dumps(gpio["device"])};
         os.environ.get("CXX", "arm-linux-gnueabihf-g++"),
         "-std=c++17", "-Os", "-pthread", "-static",
         "-I", str(board), "-I", str(app / "include"), "-I", str(generated),
-        str(board / "linux.cpp"), "platform/blink_product.cpp", "-o", str(generated / "blink"),
+        str(board / "linux.cpp"), str(app / "platform/blink_product.cpp"),
+        "-o", str(generated / "blink"),
     ], cwd=ROOT, check=True)
 
 
