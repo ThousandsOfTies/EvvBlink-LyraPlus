@@ -11,9 +11,10 @@ The LED changes state every 500 ms. Pressing the button switches between
 | Product | `main`, with component paths and board profile in `product.json`, wiring in `hardware/connections.csv` |
 
 The application is pinned to the same commit as the ESP32 and RP2350-PLUS
-Products. The Product's Linux entry point is in `platform/lyra_gpio.cpp`.
-The build reads the board's `buildroot-spinand` profile to map the physical
-header pins in the Product wiring CSV to Linux GPIO line offsets.
+Products. The build reads the board's `buildroot-spinand` profile to map the
+physical header pins in the Product wiring CSV to Linux GPIO line offsets.
+The Product entry point in `platform/blink_product.cpp` connects the application
+to the board's `board_io.h` interface using that mapping.
 
 ## Build and try it
 

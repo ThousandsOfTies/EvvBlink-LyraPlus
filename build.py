@@ -54,8 +54,8 @@ constexpr char gpiochip[] = {json.dumps(gpio["device"])};
     subprocess.run([
         os.environ.get("CXX", "arm-linux-gnueabihf-g++"),
         "-std=c++17", "-Os", "-pthread", "-static",
-        "-I", str(app / "include"), "-I", str(generated),
-        "platform/lyra_gpio.cpp", "-o", str(generated / "blink"),
+        "-I", str(board), "-I", str(app / "include"), "-I", str(generated),
+        str(board / "linux.cpp"), "platform/blink_product.cpp", "-o", str(generated / "blink"),
     ], cwd=ROOT, check=True)
 
 
