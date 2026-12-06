@@ -29,15 +29,16 @@ void print_interval(const Blink& app) {
 }
 
 int main(int argc, char** argv) {
+  constexpr char usage[] = "Usage: blink\n";
   if (argc == 2 && std::strcmp(argv[1], "--help") == 0) {
-    std::puts("Usage: blink [--gpiochip /dev/gpiochipN]");
+    std::fputs(usage, stdout);
     return 0;
   }
-  if (argc != 1 && (argc != 3 || std::strcmp(argv[1], "--gpiochip") != 0)) {
-    std::fputs("Usage: blink [--gpiochip /dev/gpiochipN]\n", stderr);
+  if (argc != 1) {
+    std::fputs(usage, stderr);
     return 2;
   }
-  const char* device = argc == 3 ? argv[2] : pins::gpiochip;
+  const char* device = pins::gpiochip;
   int button = -1;
   int led = -1;
   if (pins::button >= 0 || pins::led >= 0) {

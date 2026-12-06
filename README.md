@@ -33,5 +33,4 @@ to the LED anode through a 330 Ω resistor, and the cathode to GND. The
 selected board profile maps these pins to lines 2 and 3 of `gpiochip0`.
 
 Transfer `.evv/blink` to the board and run it as a user with GPIO access.
-On a compatible Linux simulation environment with gpio-sim lines 2 and 3,
-run the application with `--gpiochip /dev/gpiochipN` to select its virtual chip.
+The executable uses the GPIO chip selected in `product.json` at build time.
