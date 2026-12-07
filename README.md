@@ -6,7 +6,7 @@ The LED changes state every 500 ms. Pressing the button switches between
 
 | Component | Source |
 | --- | --- |
-| Application | This repository's `app` branch, pinned in `sources/app/` |
+| Application | [evv-app-blink](https://github.com/ThousandsOfTies/evv-app-blink), pinned in `sources/app/` |
 | Board | Existing `gar-board-lyra-plus` repository, pinned in `sources/board/` |
 | Product | `main`, with component paths and board profile in `product.json`, wiring in `hardware/connections.csv` |
 
