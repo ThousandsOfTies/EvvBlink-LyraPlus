@@ -13,8 +13,9 @@ The LED changes state every 500 ms. Pressing the button switches between
 The application is pinned to the same commit as the ESP32 and RP2350-PLUS
 Products. The build reads the board's `buildroot-spinand` profile to map the
 physical header pins in the Product wiring CSV to Linux GPIO line offsets.
-The shared App entry point in `sources/app/platform/blink_product.cpp`
-connects the application to the board's `board_io.h` interface using that mapping.
+The App headers define Blink behavior and interval log messages. This Product's
+`src/main.cpp` implements the Linux entry point, selects the GPIO chip from
+`.evv/pins.h`, and passes the active-low button's pressed state to the App.
 
 ## Build and try it
 
