@@ -6,3 +6,6 @@
 	path = sources/board
 	url = ../gar-board-lyra-plus.git
 	branch = main
+[submodule "sources/tools"]
+	path = sources/tools
+	url = https://github.com/ThousandsOfTies/gar-tools.git

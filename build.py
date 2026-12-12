@@ -1,5 +1,6 @@
 """Build the Blink Product for the selected Luckfox Lyra Plus board profile."""
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -23,6 +24,44 @@ def gpio_line(wires, part, terminal, signal, lines_by_pin):
     return lines_by_pin[peer[1]]
 
 
+def check_lines(button, led):
+    if min(button, led) < 0 or button == led:
+        raise ValueError("Button and LED require distinct GPIO lines")
+    if not (ROOT / "sources/tools/targets/linux-device/runtime/web-bridge/bridge.py").is_file():
+        raise ValueError("Initialize sources/tools with git submodule update --init --recursive")
+
+
+def simulation(button, led):
+    import csv
+    import hashlib
+    import tempfile
+
+    out = ROOT / ".evv/simulation"
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out) as temporary:
+        stage = Path(temporary)
+        (stage / "pins.h").write_text(
+            f"#pragma once\nnamespace pins {{ constexpr int button={button}, led={led}; "
+            'constexpr char gpiochip[]="simulation-only"; }\n', encoding="ascii")
+        subprocess.run([
+            os.environ.get("HOST_CXX", "g++"), "-std=c++17", "-O2", "-pthread",
+            "-Wall", "-Wextra", "-Werror", "-Isources/app/include", "-Isources/board",
+            "-I", str(stage), "src/main.cpp", "simulation/gpio.cpp",
+            "-o", str(stage / "blink")
+        ], cwd=ROOT, check=True)
+        with (stage / "gpio.csv").open("w", newline="", encoding="ascii") as file:
+            rows = csv.writer(file)
+            rows.writerow(["name", "chip", "line", "direction", "role", "active", "pull"])
+            rows.writerow(["button", "evv-sim", button, "input", "button", "low", "pull-up"])
+            rows.writerow(["led", "evv-sim", led, "output", "led", "high", ""])
+        hashes = [hashlib.sha256((stage / f).read_bytes()).hexdigest() + "  " + f
+                  for f in ("blink", "gpio.csv")]
+        (stage / "SHA256SUMS").write_text("\n".join(hashes) + "\n", encoding="ascii")
+        for filename in ("blink", "gpio.csv", "SHA256SUMS"):
+            (stage / filename).replace(out / filename)
+    print(out)
+
+
 def main():
     manifest = read_json(ROOT / "product.json")
     app = ROOT / manifest["components"]["application"]
@@ -42,6 +81,15 @@ def main():
     button = gpio_line(wires, "button", "1.l", "button", lines_by_pin)
     led = gpio_line(wires, "r1", "2", "led", lines_by_pin)
 
+    check_lines(button, led)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", nargs="?", default="build", choices=("build", "validate", "simulation"))
+    action = parser.parse_args().action
+    if action == "validate":
+        print(f"{device}: button={button}, led={led}")
+        return
+    if action == "simulation":
+        return simulation(button, led)
     generated = ROOT / ".evv"
     generated.mkdir(exist_ok=True)
     (generated / "pins.h").write_text(f"""#pragma once

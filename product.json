@@ -1,10 +1,32 @@
 {
   "schema_version": 1,
   "id": "blink-lyra-plus",
-  "components": {"application": "sources/app", "board": "sources/board"},
+  "components": {
+    "application": "sources/app",
+    "board": "sources/board",
+    "tools": "sources/tools"
+  },
   "board_profile": "buildroot-spinand",
   "hardware": {
     "connections": "hardware/connections.csv",
     "gpio_device": "/dev/gpiochip0"
+  },
+  "evv": {
+    "validator": "build.py",
+    "target_build": "build.py",
+    "simulation_build": [
+      "build.py",
+      "simulation"
+    ],
+    "simulator": {
+      "run": [
+        "simulate.py"
+      ],
+      "health_url": "http://127.0.0.1:8812/api/state",
+      "test": [
+        "simulate.py",
+        "test"
+      ]
+    }
   }
 }
