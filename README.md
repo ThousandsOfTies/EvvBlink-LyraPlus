@@ -6,8 +6,8 @@ The LED changes state every 500 ms. Pressing the button switches between
 
 | Component | Source |
 | --- | --- |
-| Application | [evv-app-blink](https://github.com/ThousandsOfTies/evv-app-blink), pinned in `sources/app/` |
-| Board | Existing `gar-board-lyra-plus` repository, pinned in `sources/board/` |
+| Application | [evv-app-blink](https://github.com/ThousandsOfTies/evv-app-blink), pinned in `repos/app/` |
+| Board | Existing `evv-board-lyra-plus` repository, pinned in `repos/board/` |
 | Product | `main`, with component paths and board profile in `product.json`, wiring in `hardware/connections.csv` |
 
 The application is pinned to the same commit as the ESP32 and RP2350-PLUS
