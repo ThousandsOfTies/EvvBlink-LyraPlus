@@ -76,7 +76,7 @@ void set_gpiochip(const char* path) {
 
 void begin() {
   const char* device = std::getenv("EVV_SIM_CHIP");
-  if (!device || !*device) throw std::runtime_error("Use evv product sim start");
+  if (!device || !*device) throw std::runtime_error("Use evv sim start");
   set_gpiochip(device);
   started_at = Clock::now();
 }

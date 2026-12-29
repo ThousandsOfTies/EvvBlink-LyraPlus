@@ -3,6 +3,7 @@
 An Embedded Workbench Product for Luckfox Lyra Plus running Buildroot.
 The LED changes state every 500 ms. Pressing the button switches between
 500 ms and 125 ms.
+Aligned to the [EvvKoyori-M5StickS3](../EvvKoyori-M5StickS3/README.md) layout (`build.py`, `simulate.py`, `simulation/server.py`, full `start`/`status`/`logs`/`stop` hooks). See [BUILD.md](BUILD.md).
 
 | Component | Source |
 | --- | --- |
@@ -48,7 +49,8 @@ It is a functional test of the application, not CPU or peripheral timing emulati
 ```sh
 git submodule update --init --recursive
 evv product validate
-evv product build --for simulation
+evv sim list
+evv sim build
 ```
 
 On a dedicated Linux guest with gpio-sim, configfs and aiohttp, run the following
@@ -56,9 +58,11 @@ with permission to create virtual GPIO devices. Use one simulation at a time.
 Open [WebPanel](http://127.0.0.1:8812/) while running.
 
 ```sh
-evv product sim start
-evv product sim test
-evv product sim stop
+evv sim start
+evv sim status
+evv sim test
+evv sim logs
+evv sim stop
 ```
 
 The test checks LED transitions at 500 and 125 ms, including a held button.

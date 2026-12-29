@@ -83,7 +83,7 @@ def main():
 
     check_lines(button, led)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", nargs="?", default="build", choices=("build", "validate", "simulation"))
+    parser.add_argument("action", nargs="?", default="build", choices=("build", "prepare", "validate", "simulation"))
     action = parser.parse_args().action
     if action == "validate":
         print(f"{device}: button={button}, led={led}")
@@ -92,13 +92,19 @@ def main():
         return simulation(button, led)
     generated = ROOT / ".evv"
     generated.mkdir(exist_ok=True)
-    (generated / "pins.h").write_text(f"""#pragma once
+    pins_content = f"""#pragma once
 namespace pins {{
 constexpr int button = {button};
 constexpr int led = {led};
 constexpr char gpiochip[] = {json.dumps(gpio["device"])};
 }}
-""", encoding="utf-8", newline="\n")
+"""
+    pins_path = generated / "pins.h"
+    if not pins_path.exists() or pins_path.read_text(encoding="utf-8") != pins_content:
+        pins_path.write_text(pins_content, encoding="utf-8", newline="\n")
+    if action == "prepare":
+        print(f"{device}: button={button}, led={led}")
+        return
     subprocess.run([
         os.environ.get("CXX", "arm-linux-gnueabihf-g++"),
         "-std=c++17", "-Os", "-pthread", "-static",
