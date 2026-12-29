@@ -25,6 +25,17 @@ evv sim logs
 evv sim stop
 ```
 
+Windows ARM64 PowerShell では OpenVMM バックエンドも利用できます（現行の OK 条件は WSL `local` と OpenVMM の両方で合格）。
+
+```powershell
+evv sim build --simulator openvmm
+evv sim start --simulator openvmm
+evv sim status --simulator openvmm
+evv sim test --simulator openvmm
+evv sim logs --simulator openvmm
+evv sim stop --simulator openvmm
+```
+
 ## 検証範囲
 
 - 実機向け ARMv7 バイナリ（`.evv/blink`）とホスト Linux シミュレーション（`.evv/simulation/blink`）は別ビルドです。

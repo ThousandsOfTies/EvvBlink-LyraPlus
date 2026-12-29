@@ -18,6 +18,11 @@
       "build.py",
       "simulation"
     ],
+    "simulators": {
+      "openvmm": {
+        "profile": "blink-lyra-plus"
+      }
+    },
     "simulator": {
       "run": [
         "simulate.py",
